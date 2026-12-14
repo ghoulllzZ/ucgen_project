@@ -7,7 +7,18 @@ from pathlib import Path
 
 from ucgen.inspect_utils import DECISIONS, _read, summarize_run_dir
 
-PROJECT = Path(__file__).resolve().parents[2]
+def _find_project_root() -> Path:
+    pkg_root = Path(__file__).resolve().parents[2]
+    if (pkg_root / "benchmarks").is_dir():
+        return pkg_root
+    cwd = Path.cwd()
+    for base in (cwd, *cwd.parents):
+        if (base / "benchmarks").is_dir():
+            return base
+    return pkg_root
+
+
+PROJECT = _find_project_root()
 BENCHMARKS = PROJECT / "benchmarks"
 EXPERIMENT = BENCHMARKS / "experiment_01"
 MODEL_NAMES = {"deepseek": "DeepSeek", "openai": "OpenAI", "qwen": "Qwen"}
