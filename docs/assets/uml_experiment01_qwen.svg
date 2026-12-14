@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="866" height="640" viewBox="0 0 866 640" role="img" font-family='"Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif'>
+<title>Experiment 01 — Qwen Final Use Case Diagram</title>
+<defs><marker id="uc-include" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M2 1 L11 6 L2 11" fill="none" stroke="#1665b7" stroke-width="1.6"/></marker><marker id="uc-extend" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M2 1 L11 6 L2 11" fill="none" stroke="#b45309" stroke-width="1.6"/></marker><marker id="uc-generalize" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="white" stroke="#19344d" stroke-width="1.6"/></marker></defs>
+<rect width="100%" height="100%" fill="white" rx="16"/>
+<rect x="190" y="16" width="652" height="566" rx="16" stroke="#c2d4df" stroke-width="1.5" fill="#f6fafc"/>
+<text x="210" y="46" text-anchor="start" font-size="17" fill="#19344d">Experiment 01 — Qwen Final Use Case Diagram</text>
+<path d="M94 314 C160 314 160 314 226 314" stroke="#485d71" stroke-width="1.6" fill="none"/>
+<path d="M94 314 C160 314 160 514 226 514" stroke="#485d71" stroke-width="1.6" fill="none"/>
+<path d="M94 314 C160 314 160 114 226 114" stroke="#485d71" stroke-width="1.6" fill="none"/>
+<path d="M94 314 L208 264 L716 264 L716 286" stroke="#485d71" stroke-width="1.6" fill="none"/>
+<path d="M94 314 C160 314 160 414 226 414" stroke="#485d71" stroke-width="1.6" fill="none"/>
+<path d="M94 314 C160 314 160 214 226 214" stroke="#485d71" stroke-width="1.6" fill="none"/>
+<path d="M406 514 C516 514 516 314 626 314" stroke="#b45309" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#uc-extend)"/>
+<g><title>&lt;&lt;extend&gt;&gt;</title><rect x="468" y="403" width="96" height="22" rx="11" fill="#fff1d8"/><text x="516" y="418" text-anchor="middle" font-size="12" fill="#b45309">&lt;&lt;extend&gt;&gt;</text></g>
+<g><title>用户</title><g transform="translate(76 314)" stroke="#19344d" stroke-width="2.4" stroke-linecap="round" fill="none"><circle cy="-22" r="9" fill="#e3f5f3"/><path d="M0 -13 V9 M-18 -5 H18 M-15 27 L0 9 L15 27"/></g><text x="76" y="361" text-anchor="middle" font-size="15" fill="#19344d">用户</text></g>
+<g><title>创建图形</title><ellipse cx="316" cy="114" rx="90" ry="28" fill="white" stroke="#376688" stroke-width="1.6"/><text x="316" y="119" text-anchor="middle" font-size="15" fill="#19344d">创建图形</text></g>
+<g><title>删除图形</title><ellipse cx="316" cy="214" rx="90" ry="28" fill="white" stroke="#376688" stroke-width="1.6"/><text x="316" y="219" text-anchor="middle" font-size="15" fill="#19344d">删除图形</text></g>
+<g><title>移动图形</title><ellipse cx="316" cy="314" rx="90" ry="28" fill="white" stroke="#376688" stroke-width="1.6"/><text x="316" y="319" text-anchor="middle" font-size="15" fill="#19344d">移动图形</text></g>
+<g><title>选择图形</title><ellipse cx="316" cy="414" rx="90" ry="28" fill="white" stroke="#376688" stroke-width="1.6"/><text x="316" y="419" text-anchor="middle" font-size="15" fill="#19344d">选择图形</text></g>
+<g><title>等比例缩放</title><ellipse cx="316" cy="514" rx="90" ry="28" fill="white" stroke="#376688" stroke-width="1.6"/><text x="316" y="519" text-anchor="middle" font-size="15" fill="#19344d">等比例缩放</text></g>
+<g><title>调整图形尺寸</title><ellipse cx="716" cy="314" rx="90" ry="28" fill="white" stroke="#376688" stroke-width="1.6"/><text x="716" y="319" text-anchor="middle" font-size="15" fill="#19344d">调整图形尺寸</text></g>
+<path d="M155 612 h32" stroke="#485d71" stroke-width="1.6" fill="none"/>
+<text x="197" y="616" text-anchor="start" font-size="12" fill="#19344d">Association</text>
+<path d="M292 612 h32" stroke="#1665b7" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#uc-include)"/>
+<text x="334" y="616" text-anchor="start" font-size="12" fill="#19344d">Include</text>
+<path d="M429 612 h32" stroke="#b45309" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#uc-extend)"/>
+<text x="471" y="616" text-anchor="start" font-size="12" fill="#19344d">Extend</text>
+<path d="M566 612 h32" stroke="#19344d" stroke-width="1.6" fill="none" marker-end="url(#uc-generalize)"/>
+<text x="608" y="616" text-anchor="start" font-size="12" fill="#19344d">Generalization</text>
+</svg>
