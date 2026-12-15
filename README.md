@@ -27,6 +27,13 @@ ucgen report runs/demo
 
 ## 七阶段工作流
 
+![UCGen 系统整体工作流程图](docs/assets/workflow_architecture.png)
+
+> 上图展示了系统从自然语言需求出发的 5 个核心方法论阶段；在工程代码中，该闭环细化为以下 **7 个执行步骤**（提示词构建 → 多模型采样 → 静态修复解析 → 图对齐与冲突检测 → 神经符号三态验证 → 交互澄清与约束融合 → 收敛判定）。
+
+<details>
+<summary>展开查看工程实现 7 步执行闭环（Mermaid）</summary>
+
 ```mermaid
 flowchart TD
     A["1 · 需求、约束与上轮冲突 → 提示词"] --> B["2 · 多次采样 PlantUML"]
@@ -38,6 +45,8 @@ flowchart TD
     G -->|"否 · constraints.json"| A
     G -->|"是"| H["最终 PlantUML、运行记录与可选渲染"]
 ```
+
+</details>
 
 1. **多模型采样。** Typer CLI 编排七阶段循环。六个后端中，OpenAI、DeepSeek、Qwen、Doubao 和 Grok 共用 OpenAI 兼容适配器，Gemini 使用 Google Gen AI SDK。默认每个模型每轮采样 6 次，温度 `T=0.9`。单次生成抛出异常时，仅该样本自动回退到离线 `MockLLM` 并记录警告。
 2. **静态修复。** 解析器将关系中的内联声明前置，统一别名，把裸写的 `: include` 和 `: extend` 修成 UML 构造型。解析后的 `DiagramIR` 为关系记录候选来源和规范化文本行号。

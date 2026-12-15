@@ -27,6 +27,13 @@ ucgen report runs/demo
 
 ## Seven-stage workflow
 
+![UCGen end-to-end system workflow diagram](docs/assets/workflow_architecture.png)
+
+> The diagram above illustrates the five conceptual methodology phases from natural-language requirements to a consistent UML use case diagram; in code, this closed loop executes as **seven concrete engineering stages** (prompt building → multi-LLM sampling → static repair & parsing → graph alignment & conflict detection → neuro-symbolic three-state validation → interactive clarification & constraint fusion → convergence check).
+
+<details>
+<summary>Expand the 7-stage engineering execution loop (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     A["1 · Build prompt from requirements, constraints and conflicts"] --> B["2 · Sample PlantUML candidates"]
@@ -38,6 +45,8 @@ flowchart TD
     G -->|"No · constraints.json"| A
     G -->|"Yes"| H["Final PlantUML, run records and optional rendering"]
 ```
+
+</details>
 
 1. **Multi-model sampling.** The Typer CLI orchestrates seven stages. OpenAI, DeepSeek, Qwen, Doubao and Grok share an OpenAI-compatible adapter. Gemini uses the Google Gen AI SDK. Each model defaults to six samples per round at `T=0.9`. A generation exception triggers a warning and an offline `MockLLM` fallback for that sample only.
 2. **Static repair.** The parser hoists inline declarations, normalizes aliases and repairs bare `: include` and `: extend` labels into UML stereotypes. Relations in `DiagramIR` carry candidate provenance and line numbers in the normalized text.
